@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العباقرة للألعاب والمسابقات</title>
+    <!-- خط كايرو الاحترافي -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- ربط ملف التنسيق داخل فولدر css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 1. شاشة التحميل الاحترافية -->
+    <div id="loader-screen" class="screen active">
+        <div class="loader-content">
+            <div class="logo-pulse">🏆</div>
+            <h1 class="loader-title">منصة العباقرة</h1>
+            <p class="loader-subtitle">جاري تجهيز ساحة التحدي...</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-text">0%</span>
+        </div>
+    </div>
+
+    <!-- 2. شاشة البداية الترحيبية (Hero Screen) -->
+    <div id="welcome-screen" class="screen">
+        <div class="hero-overlay"></div>
+        <!-- يمكنك وضع صورة خلفية في فولدر images باسم hero-bg.jpg -->
+        <div class="hero-content">
+            <span class="badge">الجيل الجديد من الألعاب</span>
+            <h1>تحدّى ذكاءك.. ونافس أصحابك!</h1>
+            <p>منصة متكاملة تجمع بين متعة التعليم، إثارة المليون، وتحديات التجمعات العائلية.</p>
+            <button class="btn-main-start" onclick="goToScreen('menu-screen')">
+                ابدأ اللعب الآن 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. شاشة الأقسام الأربعة -->
+    <div id="menu-screen" class="screen">
+        <header class="top-bar">
+            <h2>اختر عالم التحدي</h2>
+            <button class="btn-back" onclick="goToScreen('welcome-screen')">الرئيسية</button>
+        </header>
+
+        <div class="cards-grid">
+            <!-- القسم الأول: المناهج -->
+            <div class="game-card card-school" onclick="openGame('school-screen')">
+                <div class="card-img">📚</div>
+                <h3>تحدي المناهج الدراسية</h3>
+                <p>من الصف الأول الابتدائي حتى الثالث الثانوي بجميع المواد والمستويات.</p>
+                <span class="card-tag">تعليمي تفاعلي</span>
+            </div>
+
+            <!-- القسم الثاني: المليون -->
+            <div class="game-card card-million" onclick="openGame('million-screen')">
+                <div class="card-img">💎</div>
+                <h3>تحدي المليون</h3>
+                <p>أسئلة ذكاء ومعلومات عامة بسلم جوائز تصاعدي حتى المليون.</p>
+                <span class="card-tag">ذكاء وتفكير</span>
+            </div>
+
+            <!-- القسم الثالث: اللعبة الجماعية -->
+            <div class="game-card card-party" onclick="openGame('party-screen')">
+                <div class="card-img">🎲</div>
+                <h3>سباق العباقرة (2 - 4 لاعبين)</h3>
+                <p>لعبة جماعية حماسية بعجلة الحظ والأسئلة للأصدقاء على نفس الجهاز.</p>
+                <span class="card-tag">2 إلى 4 لاعبين</span>
+            </div>
+
+            <!-- القسم الرابع: الجاسوس -->
+            <div class="game-card card-spy" onclick="openGame('spy-screen')">
+                <div class="card-img">🕵️‍♂️</div>
+                <h3>لعبة الجاسوس (برا السالفة)</h3>
+                <p>اكتشف الشخص اللي مش عارف الكلمة السرية وسط أصحابك!</p>
+                <span class="card-tag">3 لاعبين فأكثر</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. شاشة لعبة المناهج الدراسية -->
+    <div id="school-screen" class="screen game-container">
+        <header class="top-bar">
+            <h2>📚 تحدي المناهج الدراسية</h2>
+            <button class="btn-back" onclick="goToScreen('menu-screen')">القائمة الرئيسية</button>
+        </header>
+        <div id="school-content" class="box-panel"></div>
+    </div>
+
+    <!-- 5. شاشة لعبة تحدي المليون -->
+    <div id="million-screen" class="screen game-container">
+        <header class="top-bar">
+            <h2>💎 تحدي المليون</h2>
+            <button class="btn-back" onclick="goToScreen('menu-screen')">القائمة الرئيسية</button>
+        </header>
+        <div id="million-content" class="box-panel"></div>
+    </div>
+
+    <!-- 6. شاشة اللعبة الجماعية (2-4 لاعبين) -->
+    <div id="party-screen" class="screen game-container">
+        <header class="top-bar">
+            <h2>🎲 سباق العباقرة الجماعي</h2>
+            <button class="btn-back" onclick="goToScreen('menu-screen')">القائمة الرئيسية</button>
+        </header>
+        <div id="party-content" class="box-panel"></div>
+    </div>
+
+    <!-- 7. شاشة لعبة الجاسوس -->
+    <div id="spy-screen" class="screen game-container">
+        <header class="top-bar">
+            <h2>🕵️‍♂️ لعبة الجاسوس</h2>
+            <button class="btn-back" onclick="goToScreen('menu-screen')">القائمة الرئيسية</button>
+        </header>
+        <div id="spy-content" class="box-panel"></div>
+    </div>
+
+    <!-- ربط ملفات الجافاسكريبت داخل فولدر js -->
+         <script src="js/main.js"></script>
+    <script src="js/school.js"></script>
+    <script src="js/extra_questions.js"></script>
+    <script src="js/million.js"></script>
+    <script src="js/extra_million.js"></script>
+    <script src="js/party.js"></script>
+    <script src="js/extra_party.js"></script>
+    <script src="js/spy.js"></script>
+
+</body>
+</html>
